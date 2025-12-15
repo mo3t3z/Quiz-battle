@@ -1,4 +1,11 @@
+// Page setup jeu - ism joueurs
+// Hedha el composant ykhalleh l'utilisateur yektib asmi joueur 1 w joueur 2
+// Yverifi les noms, ymas7 data qadima, w ysave les nouveaux noms
+
 // Game Setup page - enter player names
+// This component allows users to input names for Player 1 and Player 2.
+// It validates the inputs, clears previous game data, and saves the new player names.
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Shared/Navbar';

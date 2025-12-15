@@ -1,5 +1,8 @@
-// Result page - display game results
-import { useEffect, useState } from 'react';
+// Page résultat - score w winner
+// Hedha el composant ywarri score joueur 1 w joueur 2, y3ayen chkon rbe7
+// Ysave l'historique mta3 match w ykhalleh l'utilisateur y3awed wala yerja l'accueil
+
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Navbar from '../components/Shared/Navbar';
 import { getPlayers, getPlayerScore, saveMatchHistory, removeFromStorage } from '../utils/storage';
@@ -9,6 +12,7 @@ function Result() {
   const [score1, setScore1] = useState(0);
   const [score2, setScore2] = useState(0);
   const navigate = useNavigate();
+  const hasSavedMatch = useRef(false);
 
   useEffect(() => {
     const gamePlayers = getPlayers();
@@ -26,15 +30,19 @@ function Result() {
     setScore1(player1Score);
     setScore2(player2Score);
 
-    // Save match to history
-    const match = {
-      player1: gamePlayers.player1,
-      player2: gamePlayers.player2,
-      score1: player1Score,
-      score2: player2Score,
-      date: new Date().toISOString()
-    };
-    saveMatchHistory(match);
+    // Prevent duplicate save (React Strict Mode runs effect twice)
+    if (!hasSavedMatch.current) {
+      hasSavedMatch.current = true;
+      // Save match to history
+      const match = {
+        player1: gamePlayers.player1,
+        player2: gamePlayers.player2,
+        score1: player1Score,
+        score2: player2Score,
+        date: new Date().toISOString()
+      };
+      saveMatchHistory(match);
+    }
 
     // Clean up game data
     removeFromStorage('quiz_current_player');
@@ -102,7 +110,7 @@ function Result() {
                 {isTie && (
                   <div className="alert alert-info">
                     <h5>It's a Tie!</h5>
-                    <p>Both players scored {score1} points!</p>
+                    <p>Both players scored the same: {score1} points!</p>
                   </div>
                 )}
 

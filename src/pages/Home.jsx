@@ -1,4 +1,7 @@
-// Home page - main dashboard
+// Page d'accueil - tableau de bord
+// Hedha el composant ywarri l'utilisateur el accueil, ykhalleh ybda jeu jdida wala ychouf l'historique
+// Ywarri zeda les instructions kifeh tel3ab
+
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Shared/Navbar';
 import { getUser } from '../utils/storage';

@@ -1,4 +1,7 @@
-// Player Transition page - shows message between player turns
+// Page transition joueur - message ki ykamel l joueur 1
+// Hedha el composant ywarri message baad ma ykamel joueur 1 el tour mte3ou
+// Yestanna 2 secondes w baad yhawwel l page mte3 joueur 2
+
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Shared/Navbar';

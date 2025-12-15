@@ -1,6 +1,7 @@
-// Quiz questions database
-// Each question has: text, options array, and correctAnswer index
+// Base de données ta3 les questions
+// Hedha fih les questions ta3 quiz w fonctions ta3 melange w ikhtar 10 questions random
 
+// Each question has: text, options array, and correctAnswer index
 export const questions = [
   {
     id: 1,

@@ -12,8 +12,10 @@ RUN npm run build
 
 # ---------- Production Stage ----------
 FROM nginx:alpine
+# Copie de la config nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copie du build React dans nginx
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Le conteneur exposera le port 80
 EXPOSE 80

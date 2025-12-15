@@ -1,4 +1,11 @@
+// Composant Timer - compteur ta3 waqt
+// Hedha ywarri chhal ba9i men waqt lkol question, ybaddel couleur selon waqt
+// Ywarri progress bar zeda
+
 // Timer component - displays countdown timer
+// This component shows the remaining time for a question in seconds.
+// It changes color based on the time left and includes a progress bar.
+
 function Timer({ seconds, onTimeUp }) {
   // Determine color based on remaining time
   const getColorClass = () => {
